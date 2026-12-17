@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handelskalkulation – Rückwärtsrechner</title>
+<style>
+:root{color-scheme:light;--ink:#172e3c;--muted:#526773;--teal:#086c67;--teal-light:#e4f3ef;--blue:#e8f0f8;--line:#dbe4e9;--paper:#fff;--bg:#f4f7f8;--shadow:0 6px 24px #172e3c09}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6bbdb5;outline-offset:2px}button:disabled{opacity:.42;cursor:default}
+.shell{max-width:1450px;padding:22px 30px 24px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.title{margin:0;font-size:clamp(24px,2.4vw,36px);letter-spacing:-.7px;line-height:1.13}.sub{color:var(--muted);margin:5px 0 0;font-size:14px}.top button{white-space:nowrap}.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}.input-panel{padding:18px}.panel h2{font-size:19px;letter-spacing:-.2px;margin:0 0 14px}.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field label{font-weight:600;font-size:13px}.field input,.field select{background:#fff;border:1px solid #bccbd3;border-radius:7px;min-height:38px;padding:7px 10px;color:var(--ink);width:100%;font-size:16px;font-variant-numeric:tabular-nums}.field input[aria-invalid=true]{border:2px solid #b33a3a;background:#fff2f2}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}.field.full{grid-column:1/-1}.fieldline{display:flex;align-items:center;gap:0;position:relative}.fieldline input{padding-right:29px}.fieldline .unit{position:absolute;right:9px;color:var(--muted);pointer-events:none}.group-label{grid-column:1/-1;color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-top:3px;border-top:1px solid var(--line);padding-top:10px}.field[hidden],.group-label[hidden]{display:none}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.btn{border:1px solid #b8cbd1;background:#fff;padding:9px 13px;border-radius:8px;color:var(--ink);font-weight:650;font-size:13px;transition:background .1s}.btn:hover:not(:disabled){background:#eef4f4}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.btn.primary:hover:not(:disabled){background:#05544f}.input-panel .btn{width:100%;margin-top:13px}.note{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.45}
+.results-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:15px 18px 12px;flex-wrap:wrap}.results-head h2{margin:0}.actions .btn{padding:7px 10px}.summary{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--teal-light);padding:11px 18px;color:#0b5752;border-block:1px solid #cce5dd}.summary b{font-size:clamp(23px,2.3vw,32px);font-variant-numeric:tabular-nums;letter-spacing:-.5px;white-space:nowrap}.summary small{display:block;color:#426b66;font-size:12px;margin-top:2px}.tablewrap{overflow-x:auto}.calc{border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}.calc th{text-align:left;font-size:12px;color:var(--muted);background:#f7f9fa;padding:8px 13px;border-bottom:1px solid var(--line);font-weight:650}.calc th:nth-child(1){width:34%}.calc th:nth-child(2){width:17%}.calc th:nth-child(3){width:33%}.calc th:last-child{width:16%}.calc td{padding:6px 13px;border-bottom:1px solid #edf1f3;vertical-align:middle;line-height:1.22}.calc .amount{text-align:right;white-space:nowrap}.calc .rate{white-space:nowrap;color:var(--muted)}.calc .formula{font-size:13px;color:var(--muted);font-weight:500;overflow-wrap:anywhere}.calc .adjust td{font-size:13px;color:#526773}.calc .adjust .label{padding-left:25px}.calc .stage{background:#f7fafb}.calc .stage .label,.calc .stage .amount{font-weight:700}.calc .stage.final{background:#edf7f3;color:#0b5752}.calc .stage .formula{color:#145886}.calc .hiddenvalue{color:#99a8af!important;font-weight:500!important}.calc tr:last-child td{border-bottom:0}.legend{padding:10px 18px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);display:flex;gap:8px 17px;flex-wrap:wrap}.legend strong{color:var(--ink)}.legend .tip{color:var(--teal)}.error{padding:20px;color:#a52c2c;background:#fff4f4;font-weight:600}.error[hidden]{display:none}.progress{font-size:12px;color:var(--muted);margin:0 18px 10px}.progress:empty{display:none}
+@media(min-width:1200px) and (min-height:820px){body{font-size:16px}.shell{padding-top:30px}.layout{grid-template-columns:320px minmax(0,1fr)}.calc td{padding-block:8px}.field input,.field select{min-height:43px}.fields{gap:12px 13px}.calc .adjust td,.calc .formula{font-size:14px}}
+@media(max-width:900px){.shell{padding:15px}.layout{grid-template-columns:240px minmax(0,1fr);gap:12px}.input-panel{padding:13px}.fields{gap:8px}.calc td,.calc th{padding-inline:8px}.calc .adjust .label{padding-left:15px}.calc th:nth-child(2){width:15%}.calc th:nth-child(3){width:35%}.calc .formula{font-size:12px}}
+@media(max-width:670px){.layout{grid-template-columns:1fr}.shell{padding:12px}.top{align-items:flex-start}.top .btn{display:none}.fields{grid-template-columns:1fr 1fr}.calc{min-width:590px}.legend{font-size:12px}.title{font-size:26px}.results-head{padding-inline:12px}.summary{padding-inline:12px}}
+@media print{body{background:white;color:black}.shell{padding:0;max-width:none}.layout{grid-template-columns:1fr}.panel{box-shadow:none;border:0;border-radius:0}.top button,.actions,.input-panel .btn,.progress{display:none}.input-panel{padding:0 0 8px}.fields{grid-template-columns:repeat(4,1fr);gap:5px}.field.full{grid-column:auto}.group-label{display:none}.field input,.field select{border:0;min-height:auto;padding:2px}.fieldline .unit{display:none}.summary,.stage,.final{print-color-adjust:exact;-webkit-print-color-adjust:exact}.calc td{padding-block:4px}.calc tr{break-inside:avoid}.note{margin-top:5px}.top{margin-bottom:8px}}
+
+.toolnav{margin:0 0 12px}.toolnav a{font-size:14px;font-weight:650;color:var(--teal);text-decoration:none}.toolnav a:hover{text-decoration:underline}.toolnav a:focus-visible{outline:3px solid #6bbdb5;outline-offset:3px}
+@media screen and (max-width:670px){
+ .calc{min-width:0;display:block}.calc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.calc tbody{display:block}
+ .calc tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+ .calc td{display:block;border:0;padding:0!important;min-width:0}.calc .label{grid-column:1;grid-row:1}.calc .amount{grid-column:2;grid-row:1;align-self:start}
+ .calc .rate{grid-row:2;grid-column:1;font-size:12px;white-space:normal}.calc .formula{grid-row:2;grid-column:2;font-size:12px;text-align:right}
+ .calc .adjust{padding-left:22px}.calc .adjust .label{font-size:13px}.calc .formula:empty,.calc .rate:empty{display:none}.summary{flex-wrap:wrap}
+ .actions .btn{min-height:42px}
+}
+@media print{.toolnav{display:none}}
+</style>
+</head>
+<body>
+<main class="shell">
+<nav class="toolnav" aria-label="Navigation"><a href="index.html">← LernWerkstatt</a></nav>
+<header class="top">
+<div><h1 class="title">Rückwärtskalkulation</h1><p class="sub">Handelskalkulation · Nettobeträge je Stück</p></div>
+<button type="button" class="btn" id="fullscreen">Vollbild</button>
+</header>
+<div class="layout">
+<aside class="panel input-panel">
+<h2>Ausgangsdaten</h2>
+<div class="fields">
+<div class="field full"><label for="mode">Start der Kalkulation</label><select id="mode"><option value="full">Listenverkaufspreis (vollständig)</option><option value="bar">Barverkaufspreis</option></select></div>
+<div class="field full"><label for="price" id="price-label">Listenverkaufspreis</label><div class="fieldline"><input id="price" inputmode="decimal" value="156,25" autocomplete="off"><span class="unit">€</span></div></div>
+<div class="group-label" id="sales-label">Verkaufsseite</div>
+<div class="field" id="kr-field"><label for="kr">Kundenrabatt</label><div class="fieldline"><input id="kr" inputmode="decimal" value="20" autocomplete="off"><span class="unit">%</span></div></div>
+<div class="field" id="ks-field"><label for="ks">Kundenskonto</label><div class="fieldline"><input id="ks" inputmode="decimal" value="4" autocomplete="off"><span class="unit">%</span></div></div>
+<div class="group-label">Betriebsbereich</div>
+<div class="field"><label for="g">Gewinnzuschlag</label><div class="fieldline"><input id="g" inputmode="decimal" value="20" autocomplete="off"><span class="unit">%</span></div></div>
+<div class="field"><label for="hk">Handlungskosten</label><div class="fieldline"><input id="hk" inputmode="decimal" value="25" autocomplete="off"><span class="unit">%</span></div></div>
+<div class="group-label">Einkaufsseite</div>
+<div class="field full"><label for="bk">Bezugskosten je Stück</label><div class="fieldline"><input id="bk" inputmode="decimal" value="1,60" autocomplete="off"><span class="unit">€</span></div></div>
+<div class="field"><label for="ls">Liefererskonto</label><div class="fieldline"><input id="ls" inputmode="decimal" value="2" autocomplete="off"><span class="unit">%</span></div></div>
+<div class="field"><label for="lr">Liefererrabatt</label><div class="fieldline"><input id="lr" inputmode="decimal" value="20" autocomplete="off"><span class="unit">%</span></div></div>
+</div>
+<button class="btn" type="button" id="reset">Beispiel zurücksetzen</button>
+<p class="note">Jede Preisstufe wird kaufmännisch auf Cent gerundet. Die Zu- und Abschläge ergeben sich aus der Differenz der gerundeten Preisstufen. Ohne Vertreterprovision.</p>
+</aside>
+<section class="panel" aria-labelledby="calc-title">
+<div class="results-head"><h2 id="calc-title">Rechenschema</h2><div class="actions"><button type="button" class="btn" id="hide">Lösung ausblenden</button><button type="button" class="btn primary" id="next" disabled>Nächster Schritt</button></div></div>
+<p class="progress" id="progress" aria-live="polite"></p>
+<div class="summary"><div><strong>Maximaler Listeneinkaufspreis</strong><small>gemäß Kalkulationsvorgaben</small></div><b id="total" aria-live="polite">100,00 €</b></div>
+<div class="error" id="error" role="alert" hidden></div>
+<div class="tablewrap" id="tablewrap">
+<table class="calc"><thead><tr><th>Kalkulationsstufe</th><th>Prozentbasis</th><th>Rechenweg</th><th class="amount">Betrag</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<div class="legend"><span><strong>×</strong> Restprozentsatz anwenden</span><span><strong>÷</strong> Grundwert zurückrechnen</span><span><strong>−</strong> Bezugskosten abziehen</span><span class="tip">Merke: Erst die 100-%-Basis bestimmen.</span></div>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const initial={price:'156,25',kr:'20',ks:'4',g:'20',hk:'25',bk:'1,60',ls:'2',lr:'20'};
+const money=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
+const fmt=new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const percent=n=>new Intl.NumberFormat('de-DE',{maximumFractionDigits:2}).format(Number(n)/100)+' %';
+const factor=n=>new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:4}).format(Number(n)/10000);
+const euro=n=>money.format(Number(n)/100);
+const bare=n=>fmt.format(Number(n)/100);
+const MAX=99999999999n; // max currency amount in cents
+let reveal=Infinity,stepCount=0;
+// Decimal strings become integer cents or hundredths of one percentage point.
+function parseDecimal(raw){
+ const s=raw.trim().replace(',','.');
+ if(!/^\d{1,9}(?:\.\d{0,2})?$/.test(s)) return null;
+ const [a,b='']=s.split('.');
+ return BigInt(a)*100n+BigInt((b+'00').slice(0,2));
+}
+function ratio(amount,numerator,denominator){
+ return (amount*numerator*2n+denominator)/(2n*denominator);
+}
+function compute(v,mode){
+ const stages=[];
+ const add=(name,amt,basis,formula,adj=null)=>stages.push({name,amt,basis,formula,adj});
+ let n=v.price;
+ add(mode==='bar'?'Barverkaufspreis':'Listenverkaufspreis',n,mode==='bar'?'':'100 %','gegeben');
+ function multiply(label,adjName,p){
+  const before=n,rest=10000n-p;
+  n=ratio(n,rest,10000n);
+  add(label,n,percent(rest),bare(before)+' × '+factor(rest),{name:adjName,amt:before-n,basis:percent(p)});
+ }
+ function divide(label,adjName,p,plus){
+  const before=n,rate=plus?10000n+p:10000n-p;
+  n=ratio(n,10000n,rate);
+  add(label,n,'100 %',bare(before)+' ÷ '+factor(rate),{name:adjName,amt:plus?before-n:n-before,basis:percent(p),beforeBasis:percent(rate)});
+ }
+ if(mode==='full'){multiply('Zielverkaufspreis','− Kundenrabatt',v.kr);multiply('Barverkaufspreis','− Kundenskonto',v.ks);}
+ divide('Selbstkostenpreis','− Gewinn',v.g,true);
+ divide('Bezugspreis','− Handlungskosten',v.hk,true);
+ const before=n; n-=v.bk;
+ if(n<0n) throw new Error('Die Bezugskosten sind höher als der Bezugspreis. Bitte korrigiere die Ausgangsdaten.');
+ add('Bareinkaufspreis',n,'',bare(before)+' − '+bare(v.bk),{name:'− Bezugskosten',amt:v.bk,basis:'€-Betrag'});
+ divide('Zieleinkaufspreis','+ Liefererskonto',v.ls,false);
+ divide('Listeneinkaufspreis','+ Liefererrabatt',v.lr,false);
+ if(n>MAX)throw new Error('Das Ergebnis ist zu groß. Bitte kleinere Werte eingeben.');
+ return stages;
+}
+function readInputs(){
+ let v={},invalid=false;
+ const full=$('mode').value==='full';
+ for(const key of Object.keys(initial)){
+  const input=$(key),ignore=!full&&['ks','kr'].includes(key);
+  const x=parseDecimal(input.value);
+  const isDiscount=['kr','ks','ls','lr'].includes(key);
+  const good=ignore||(x!==null&&(!isDiscount||x<10000n)&&(['price','bk'].includes(key)||x<=1000000n));
+  input.setAttribute('aria-invalid',String(!good));
+  if(!good)invalid=true;
+  v[key]=x??0n;
+ }
+ if(invalid)throw new Error('Bitte gültige, nicht negative Werte mit höchstens zwei Nachkommastellen eingeben. Rabatte und Skonti müssen unter 100 % liegen.');
+ return v;
+}
+function td(tr,text,cls=''){const c=document.createElement('td');c.textContent=text;c.className=cls;tr.append(c);return c}
+function row(name,basis,formula,amt,cls,shown){
+ const tr=document.createElement('tr');tr.className=cls;
+ td(tr,name,'label');
+ td(tr,basis,'rate');
+ td(tr,shown?formula:'—','formula'+(shown?'':' hiddenvalue'));
+ td(tr,shown?euro(amt):'?','amount'+(shown?'':' hiddenvalue'));
+ $('rows').append(tr);
+}
+function render(){
+ const mode=$('mode').value;
+ const full=mode==='full';
+ $('price-label').textContent=full?'Listenverkaufspreis':'Barverkaufspreis';
+ ['sales-label','kr-field','ks-field'].forEach(id=>$(id).hidden=!full);
+ $('rows').replaceChildren(); $('error').hidden=true;$('tablewrap').hidden=false;
+ try{
+  const stages=compute(readInputs(),mode);
+  stepCount=stages.length-1;
+  stages.forEach((s,i)=>{
+   const shown=i<=reveal;
+   if(s.adj)row(s.adj.name,s.adj.basis,'',s.adj.amt,'adjust',shown);
+   let basis=s.basis;
+   if(s.adj?.beforeBasis)basis=s.adj.beforeBasis+' → 100 %';
+   else if(i>0&&i<=2&&full)basis='100 % → '+s.basis;
+   row(s.name,basis,s.formula,s.amt,'stage'+(i===stepCount?' final':''),shown);
+  });
+  const all=reveal>=stepCount;
+  $('total').textContent=all?euro(stages.at(-1).amt):'? €';
+  $('hide').textContent=all?'Lösung ausblenden':'Alles aufdecken';
+  $('next').disabled=all;
+  $('progress').textContent=all?'':Math.min(reveal,stepCount)+' von '+stepCount+' Rechenschritten aufgedeckt';
+ }catch(e){
+  $('error').hidden=false;$('error').textContent=e.message;
+  $('tablewrap').hidden=true;$('total').textContent='—';$('next').disabled=true;$('progress').textContent='';
+ }
+}
+for(const id of Object.keys(initial))$(id).addEventListener('input',render);
+$('mode').addEventListener('change',()=>{
+ $('price').value=$('mode').value==='bar'?'120,00':initial.price;
+ if(reveal!==Infinity)reveal=0;
+ render();
+});
+$('hide').addEventListener('click',()=>{reveal=reveal>=stepCount?0:Infinity;render();});
+$('next').addEventListener('click',()=>{if(reveal<stepCount)reveal++;render();});
+$('reset').addEventListener('click',()=>{
+ for(const [k,v] of Object.entries(initial))$(k).value=v;
+ if($('mode').value==='bar')$('price').value='120,00';
+ reveal=Infinity;render();
+});
+$('fullscreen').addEventListener('click',async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){alert('Vollbild ist hier nicht verfügbar. Verwende F11 im Browser.');}
+});
+document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Vollbild beenden':'Vollbild'});
+render();
+</script>
+</body>
+</html>

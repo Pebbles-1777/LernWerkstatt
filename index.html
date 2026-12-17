@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interaktive Unterrichtswerkzeuge für Wirtschaft und Informatik.">
+<title>LernWerkstatt – Wirtschaft und Informatik</title>
+<style>
+:root{color-scheme:light;--ink:#172e3c;--muted:#526773;--teal:#086c67;--teal-light:#e4f3ef;--line:#dbe4e9;--paper:#fff;--bg:#f4f7f8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}a:focus-visible{outline:3px solid #6bbdb5;outline-offset:5px}
+.wrap{max-width:1120px;padding:0 32px;margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.head{height:74px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:23px;font-weight:780;letter-spacing:-.7px;display:flex;align-items:center;gap:12px}
+.brandmark{display:grid;grid-template-columns:repeat(2,8px);gap:4px;padding:10px;border-radius:10px;background:var(--teal)}
+.brandmark i{height:8px;width:8px;background:white;border-radius:2px}.brandmark i:last-child{opacity:.55}
+.subject{color:var(--muted);font-size:14px}
+main{padding-top:48px!important;padding-bottom:48px!important}
+.hero{background:#e5f2ee;border-radius:22px;padding:34px 40px;display:grid;grid-template-columns:1fr 240px;align-items:center;gap:24px}
+.hero h1{font-size:clamp(30px,4.4vw,47px);line-height:1.13;letter-spacing:-1.6px;margin:0 0 15px;max-width:650px}
+.hero p{font-size:17px;color:#395b5b;max-width:530px;margin:0}
+.example{background:#fff;border:1px solid #cfe1dd;border-radius:14px;padding:18px 20px;box-shadow:0 9px 24px #172e3c0c;transform:rotate(-2deg)}
+.example-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-variant-numeric:tabular-nums;padding:8px 0;border-bottom:1px solid var(--line)}
+.example-row:last-child{border:0;color:var(--teal);font-weight:750}.example-row.muted{color:var(--muted)}
+.example-label{font-size:12px;font-weight:750;color:var(--teal);margin-bottom:5px}
+.section{margin:38px 0 13px;font-size:21px}
+.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.module{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:24px;text-decoration:none;box-shadow:0 5px 18px #172e3c08;display:flex;flex-direction:column;align-items:flex-start;min-height:208px;transition:box-shadow .15s,transform .15s,border .15s}
+.module:hover{border-color:#80b5ae;box-shadow:0 8px 24px #172e3c13;transform:translateY(-2px)}
+.category{color:var(--teal);font-size:13px;font-weight:650;margin-bottom:8px}
+.module h3{margin:0 0 9px;font-size:23px;letter-spacing:-.4px}
+.module p{margin:0 0 20px;color:var(--muted);font-size:15px}
+.open{margin-top:auto;background:var(--teal);color:white;border-radius:8px;padding:10px 16px;font-weight:650;font-size:14px;display:inline-flex;gap:14px;align-items:center}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:13px}
+@media(max-width:720px){.wrap{padding-inline:18px}.head{height:60px}.brand{font-size:20px}.subject{display:none}main{padding-top:24px!important;padding-bottom:32px!important}.hero{padding:26px;grid-template-columns:1fr;gap:20px}.example{transform:none;max-width:310px}.hero h1{letter-spacing:-.8px}.hero p{font-size:15px}.modules{grid-template-columns:1fr}.section{margin-top:24px}.module{min-height:0;padding:20px}}
+@media(prefers-reduced-motion:reduce){.module{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>LernWerkstatt</div><span class="subject">Wirtschaft &amp; Informatik</span></div></header>
+<main class="wrap">
+<section class="hero">
+<div><h1>Rechnen, ausprobieren, verstehen.</h1><p>Interaktive Lernwerkzeuge für den Unterricht und zum selbstständigen Üben.</p></div>
+<div class="example" aria-hidden="true"><div class="example-label">Handelskalkulation</div><div class="example-row"><span>Barverkaufspreis</span><strong>120,00 €</strong></div><div class="example-row muted"><span>Gewinn (20 %)</span><span>÷ 1,20</span></div><div class="example-row"><span>Selbstkostenpreis</span><strong>100,00 €</strong></div></div>
+</section>
+<h2 class="section">Lernwerkzeuge</h2>
+<div class="modules">
+<a class="module" href="rueckwaertskalkulation.html">
+<span class="category">Handelskalkulation</span>
+<h3>Rückwärtskalkulation</h3>
+<p>Verändere Beträge und Zuschläge. Verfolge die Preisstufen und decke die Lösung Schritt für Schritt auf.</p>
+<span class="open">Kalkulator öffnen <span aria-hidden="true">→</span></span>
+</a>
+</div>
+</main>
+<footer><div class="wrap">LernWerkstatt · Weitere Lernwerkzeuge können ergänzt werden.</div></footer>
+</body>
+</html>
