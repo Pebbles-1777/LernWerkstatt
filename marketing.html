@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing · LernWerkstatt</title>
+<link rel="stylesheet" href="marketing.css">
+<script src="marketing-daten.js" defer></script>
+<script src="marketing.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="page header-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>LernWerkstatt</a><a class="back-home" href="index.html">← Startseite</a></div></header>
+<main class="page">
+<section id="overview">
+ <div class="hero"><div><p class="eyebrow">Wirtschaft</p><h1>Marketing</h1><p>Versetze Dich in betriebliche Situationen. Triff Entscheidungen, begründe sie und überprüfe Dein Verständnis.</p></div><div class="hero-stat" id="overview-stat" aria-live="polite"></div></div>
+ <h2 class="section-title">Übungsbereiche</h2>
+ <div id="module-grid" class="module-grid"></div>
+ <section class="summary-panel"><div><h2>Mein Lernstand</h2><p class="muted">Auswertung der ersten Versuche in dieser Sitzung. Du kannst jede Aufgabe erneut bearbeiten.</p></div><div id="overview-progress"></div></section>
+</section>
+<section id="practice" hidden>
+ <div class="practice-nav"><button class="text-btn" id="back-overview">← Marketing-Übersicht</button><button class="text-btn" id="restart">Bereich neu starten</button></div>
+ <div class="practice-heading"><div><p class="eyebrow" id="module-name"></p><h1 id="case-title" tabindex="-1"></h1></div><span class="pill" id="case-count"></span></div>
+ <div class="progress-track"><div id="progress-fill"></div></div>
+ <div class="practice-grid">
+  <aside class="scenario panel"><h2>Situation</h2><p id="scenario"></p><div id="case-visual"></div><div id="case-facts"></div><p class="scenario-tip">Beziehe bei Deinen Entscheidungen den konkreten Fall ein.</p></aside>
+  <div class="panel questions-panel"><form id="case-form"><div id="questions"></div><div id="feedback" aria-live="polite"></div><div class="controls"><button type="submit" class="btn primary" id="check">Antworten prüfen</button><button type="button" class="btn" id="solution" hidden>Musterlösung ansehen</button><button type="button" class="btn" id="next" hidden>Nächster Fall →</button></div></form></div>
+ </div>
+</section>
+<section id="finished" hidden>
+ <div class="practice-nav"><button class="text-btn" id="finish-back">← Marketing-Übersicht</button></div>
+ <div class="panel finish-panel"><p class="eyebrow" id="finish-module"></p><h1 tabindex="-1" id="finish-title">Bereich abgeschlossen</h1><p>Deine ersten Antworten zeigen Dir, was bereits sicher gelingt und was Du noch üben kannst.</p><div id="finish-results"></div><div class="controls"><button class="btn primary" id="finish-overview">Zur Übersicht</button><button class="btn" id="finish-retry">Bereich erneut üben</button></div></div>
+</section>
+<noscript><p class="panel">Bitte öffne diese Seite in einem Browser mit aktiviertem JavaScript.</p></noscript>
+</main>
+<footer class="site-footer"><div class="page">LernWerkstatt · Deine Eingaben werden nur während dieser Sitzung im Browser verarbeitet.</div></footer>
+</body></html>
