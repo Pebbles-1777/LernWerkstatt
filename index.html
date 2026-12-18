@@ -18,7 +18,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .brandmark i{height:8px;width:8px;background:white;border-radius:2px}.brandmark i:last-child{opacity:.55}
 .subject{color:var(--muted);font-size:14px}
 main{padding-top:48px!important;padding-bottom:48px!important}
-.hero{background:#e5f2ee;border-radius:22px;padding:34px 40px;display:grid;grid-template-columns:1fr 240px;align-items:center;gap:24px}
+.hero{background:#e5f2ee;border-radius:22px;padding:34px 40px;display:grid;grid-template-columns:1fr;align-items:center;gap:24px}
 .hero h1{font-size:clamp(30px,4.4vw,47px);line-height:1.13;letter-spacing:-1.6px;margin:0 0 15px;max-width:650px}
 .hero p{font-size:17px;color:#395b5b;max-width:530px;margin:0}
 .example{background:#fff;border:1px solid #cfe1dd;border-radius:14px;padding:18px 20px;box-shadow:0 9px 24px #172e3c0c;transform:rotate(-2deg)}
@@ -27,7 +27,7 @@ main{padding-top:48px!important;padding-bottom:48px!important}
 .example-label{font-size:12px;font-weight:750;color:var(--teal);margin-bottom:5px}
 .section{margin:38px 0 13px;font-size:21px}
 .modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.module{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:24px;text-decoration:none;box-shadow:0 5px 18px #172e3c08;display:flex;flex-direction:column;align-items:flex-start;min-height:208px;transition:box-shadow .15s,transform .15s,border .15s}
+.module{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:24px;text-decoration:none;box-shadow:0 5px 18px #172e3c08;display:flex;flex-direction:column;align-items:flex-start;min-height:172px;transition:box-shadow .15s,transform .15s,border .15s}
 .module:hover{border-color:#80b5ae;box-shadow:0 8px 24px #172e3c13;transform:translateY(-2px)}
 .category{color:var(--teal);font-size:13px;font-weight:650;margin-bottom:8px}
 .module h3{margin:0 0 9px;font-size:23px;letter-spacing:-.4px}
@@ -36,29 +36,14 @@ main{padding-top:48px!important;padding-bottom:48px!important}
 footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:13px}
 @media(max-width:720px){.wrap{padding-inline:18px}.head{height:60px}.brand{font-size:20px}.subject{display:none}main{padding-top:24px!important;padding-bottom:32px!important}.hero{padding:26px;grid-template-columns:1fr;gap:20px}.example{transform:none;max-width:310px}.hero h1{letter-spacing:-.8px}.hero p{font-size:15px}.modules{grid-template-columns:1fr}.section{margin-top:24px}.module{min-height:0;padding:20px}}
 @media(prefers-reduced-motion:reduce){.module{transition:none}}
+.breadcrumbs{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.9}.breadcrumbs:empty{display:none}.breadcrumbs a,.more a{color:var(--teal);font-weight:650}.hero+.modules{margin-top:24px}.modules .module:last-child:nth-child(odd){grid-column:1/-1}.more{margin-top:24px}
 </style>
 </head>
 <body>
-<header><div class="wrap head"><div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>LernWerkstatt</div><span class="subject">Wirtschaft &amp; Informatik</span></div></header>
-<main class="wrap">
-<section class="hero">
-<div><h1>Ausprobieren, lernen, verstehen.</h1><p>Interaktive Lernwerkzeuge für den Unterricht und selbstständiges Üben – mit Rechenwegen und Rückmeldungen zu betrieblichen Situationen.</p></div>
-<div class="example" aria-hidden="true"><div class="example-label">Handelskalkulation</div><div class="example-row"><span>Barverkaufspreis</span><strong>120,00 €</strong></div><div class="example-row muted"><span>Gewinn (20 %)</span><span>÷ 1,20</span></div><div class="example-row"><span>Selbstkostenpreis</span><strong>100,00 €</strong></div></div>
-</section>
-<h2 class="section">Themenbereiche</h2>
-<div class="modules">
-<a class="module" href="rueckwaertskalkulation.html">
-<h3>Handelskalkulation</h3>
-<p>Verändere Beträge und Zuschläge. Verfolge die Preisstufen und decke die Lösung Schritt für Schritt auf.</p>
-<span class="open">Rückwärtskalkulator öffnen <span aria-hidden="true">→</span></span>
-</a>
-<a class="module" href="marketing.html">
-<h3>Marketing</h3>
-<p>Entscheide in betrieblichen Situationen, analysiere Anzeigen und beurteile die Wirkung von Werbung. Übe mit unmittelbarem Feedback.</p>
-<span class="open">Marketing öffnen <span aria-hidden="true">→</span></span>
-</a>
-</div>
+<header><div class="wrap head"><a class="brand" style="text-decoration:none" href="#start"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>LernWerkstatt</a><span class="subject">Wirtschaft &amp; Informatik</span></div></header>
+<main class="wrap"><nav id="breadcrumbs" class="breadcrumbs" aria-label="Brotkrumennavigation"></nav><div id="content"></div><noscript>Bitte aktiviere JavaScript, um durch die LernWerkstatt zu navigieren.</noscript>
 </main>
 <footer><div class="wrap">LernWerkstatt · Wirtschaft &amp; Informatik</div></footer>
+<script src="navigation.js"></script>
 </body>
 </html>
